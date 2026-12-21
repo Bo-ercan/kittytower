@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitty Tower – Destek / Support</title>
+<style>
+  :root { color-scheme: light dark; --bg:#2a1a12; --fg:#fbefe3; --muted:#d9b99c; --accent:#ffb340; --card:#3a2619; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fff7ec; --fg:#3b2414; --muted:#8a6446; --card:#ffffff; --accent:#e08a12; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h1 span { color:var(--accent); }
+  h2 { font-size:19px; margin:28px 0 6px; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); font-size:14px; }
+  .lang { display:flex; gap:8px; margin:18px 0 8px; }
+  .lang button { font:inherit; padding:6px 14px; border-radius:999px; border:1px solid var(--muted); background:transparent; color:var(--fg); cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#2a1606; font-weight:600; }
+  section.card { background:var(--card); border-radius:16px; padding:8px 22px 20px; }
+  [hidden] { display:none !important; }
+  ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kitty <span>Tower</span></h1>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button id="b-tr" aria-pressed="true">Türkçe</button>
+    <button id="b-en" aria-pressed="false">English</button>
+  </div>
+
+  <section class="card" id="tr" lang="tr">
+    <h2 id="destek">Destek</h2>
+    <p>Bir sorun mu yaşıyorsun, önerin mi var? Bize yaz: <a href="mailto:contact.kittytower@gmail.com">contact.kittytower@gmail.com</a>. Genelde birkaç gün içinde cevap veriyoruz.</p>
+    <ul>
+      <li><b>Satın aldığım "Reklamsız" görünmüyor:</b> Market ekranındaki "Satın alımları geri yükle" düğmesine bas.</li>
+      <li><b>Bir satın alımda sorun oldu:</b> Ödemeler Apple üzerinden yapılır; iade için <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> adresini kullanabilirsin.</li>
+      <li><b>İlerlemem:</b> Oyun ilerlemen yalnızca bu cihazda saklanır. Oyunu silersen ilerleme de silinir.</li>
+      <li><b>Bildirimler:</b> Oyunun Ayarlar ekranından veya iOS Ayarlar &gt; Kitty Tower &gt; Bildirimler'den kapatabilirsin.</li>
+    </ul>
+    <p><a href="privacy.html">Gizlilik Politikası</a></p>
+  </section>
+
+  <section class="card" id="en" lang="en" hidden>
+    <h2 id="support">Support</h2>
+    <p>Having a problem or have a suggestion? Write to us: <a href="mailto:contact.kittytower@gmail.com">contact.kittytower@gmail.com</a>. We usually reply within a few days.</p>
+    <ul>
+      <li><b>My "No Ads" purchase is missing:</b> Tap "Restore purchases" in the Shop.</li>
+      <li><b>A purchase went wrong:</b> Payments are handled by Apple; you can request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+      <li><b>My progress:</b> Your progress is stored only on this device. Deleting the game deletes it.</li>
+      <li><b>Notifications:</b> Turn them off in the game's Settings or in iOS Settings &gt; Kitty Tower &gt; Notifications.</li>
+    </ul>
+    <p><a href="privacy.html">Privacy Policy</a></p>
+  </section>
+
+</main>
+<script>
+  const show = (l) => {
+    document.getElementById('tr').hidden = l !== 'tr';
+    document.getElementById('en').hidden = l !== 'en';
+    document.getElementById('b-tr').setAttribute('aria-pressed', l === 'tr');
+    document.getElementById('b-en').setAttribute('aria-pressed', l === 'en');
+    document.documentElement.lang = l;
+  };
+  document.getElementById('b-tr').onclick = () => show('tr');
+  document.getElementById('b-en').onclick = () => show('en');
+  if (!(navigator.language || '').toLowerCase().startsWith('tr')) show('en');
+</script>
+</body>
+</html>
